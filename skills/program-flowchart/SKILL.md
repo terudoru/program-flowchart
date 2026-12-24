@@ -19,6 +19,7 @@ description: "Cなどのプログラムからフローチャート（START/STOP�
 - 関数呼び出しの箱の左右に縦線を入れない。
 - 線が曲がって続くだけの途中（L字）に矢印を置かない。
 - STOPの扱いはJIS X 0121に従う。端子は外部環境への出口を表すので、途中の `return` や異常終了も、その場所に端子を置いて終わらせる（資料の「最後は1つに」より優先）。
+- 箱やひし形の中の文字は、授業資料のフローチャートの文体に合わせる（下の「箱の中の文体」）。
 
 ### 授業資料「03.分岐」の決まり（要点）
 - 流れは上から下、左から右が基本。戻る線が本線に合流する点に矢印を付ける。
@@ -31,12 +32,32 @@ description: "Cなどのプログラムからフローチャート（START/STOP�
 
 ### 記号と文言
 - 端子：角丸の箱で `START` と `STOP`。途中で異常終了する場所には、別の端子 `STOP（異常終了）` を置く。
-- main以外の関数：関数ごとに別の.dotにする。始まりの端子は `START  関数名(引数)`、`return` は `RETURN 値` の端子にする（`return` は異常終了ではないので `STOP（異常終了）` にしない）。
-- 処理：同じ幅の長方形。関数の呼び出し（`result = combination(n, r)` など）も普通の長方形にし、左右に縦線を入れない。入力は「〇〇 入力」、出力は「〇〇表示」。長い式の箱だけ幅を広げてよい。
-- 判定：ひし形の中にコードの条件式をそのまま書く。`if (n % 5)` のように比較がない式もそのまま書く（0以外がYes、0がNo）。
+- 自作の関数があるプログラム：mainと関数を別々の.dotにする。始まりの端子は `START` と `関数名(引数名)` の2行（mainは `main()`）。`return` は `return 値` の箱を置き、その下を `END` の端子で終わらせる（異常終了ではない `return` を `STOP（異常終了）` にしない）。値を返さない関数は `END` だけ置く。
+- mainだけのプログラム：`START` と `STOP` を使い、最後の `return 0` は書かない。
+- 処理：同じ幅の長方形。関数の呼び出し（`c=comb(n,r)` など）も普通の長方形にし、左右に縦線を入れない。
+- 判定：ひし形の中にコードの条件式を書く。`if (n%5)` のように比較がない式もそのまま書く（0以外がYes、0がNo）。
 - 条件演算子（`x = 条件 ? a : b;`）は、if-elseと同じ形に開いて描く。
-- 入力を促すprintfと、変数・配列の宣言は図に入れない。ただし参考図に入っていれば、それに合わせて入れる。
+- 入力を促すprintfと、変数・配列の宣言は図に入れない。ただし参考図に入っていれば、それに合わせて入れる。初期値のある宣言（`int cnt=0;`）は `cnt=0` の箱にする。続けるかを聞く文（do文の「もう一度？」など）は、その文を箱に書く。
 - for文は「初期化の箱 → 判定のひし形 → 本体 → 更新の箱 → 戻り」に分けて描く。
+
+### 箱の中の文体（授業資料のフローチャートに合わせる）
+コードの式か、短い体言止めで書く。「〜する」「〜です」、かぎかっこ、`;`、`printf` などの関数名や書式指定は書かない。
+
+| コード | 箱の文字 | 決まり |
+|---|---|---|
+| `scanf("%d", &k);` | `k入力` | 変数名＋入力。間を空けない |
+| `scanf("%d%d", &a, &b);` | `a,b入力` | 1回にまとめて読む変数はカンマで並べる |
+| `printf("%d ", k);` | `k表示` | 変数名や式＋表示 |
+| `printf("合計は%d\n", sum);` | `sum表示` か `合計はsum` | 値つきの文は、変数名＋表示か、`%d` を変数名に置き換えた短い文 |
+| `puts("偶数です");` | `偶数` | 文字だけの出力は、出す言葉をそのまま書く。「です」、かぎかっこ、「表示」は付けない |
+| `putchar('\n');` | `改行` | 改行だけの出力 |
+| `total = total + k;` | `total=total+k` | 式はコードのまま。演算子の前後は空けない |
+| `total += k;` `k++` | `total+=k` `k++` | 省略形も書き換えない（`k=k+1` に直さない） |
+| `if (a[k] < min)` | `a[k]<min` | 条件式だけを書く。日本語や「？」にしない |
+
+- 箱に収まらない文字は、幅を広げる前に、意味の切れ目で2行に分ける（`(a+b)*(c+d)` と `表示` など）。
+- 日本語に直すのは入力・出力・改行だけ。代入や計算は「〜を計算」などと言い換えず、式で書く。
+- 資料の繰返しの図は分岐をT/Fと書いているが、線の文字は「03.分岐」の決まりどおりYes/Noに統一する。
 
 ### 分岐の向き
 - すべての判定で Yes は下、No は右から出す。例外は作らない（異常系の判定も同じ）。
@@ -48,16 +69,16 @@ description: "Cなどのプログラムからフローチャート（START/STOP�
   - switch：ひし形に式を書き、下へ伸ばした線からcaseごとに右へ分ける。線の上にcaseの値を書く（Yes/Noは書かない）。
 - 分かれた流れは必ず合流させ、最後の端子は1つにする。途中の `return` や `exit` はその場所の端子で終わらせ、最後の端子まで線を引かない。
 - 線は交差させない。
-- ループの戻り線は、更新の箱（`i = i + 1` など）の**下の辺**から出し、左へ曲がって上へ進み、判定ひし形の**上の本線**へ入る（ひし形に直接入れない）。箱の左の辺からは出さない。
+- ループの戻り線は、更新の箱（`i++` など）の**下の辺**から出し、左へ曲がって上へ進み、判定ひし形の**上の本線**へ入る（ひし形に直接入れない）。箱の左の辺からは出さない。
 - ループを抜けるNoの線は、戻り線が左へ曲がる高さより下で本線に戻す（2本を重ねない）。
 - 入れ子で線が重ならないよう、外側の構造の線ほど外の列を通す。
-- STOPやRETURNの下端からは、縦線を出さない。
+- STOPやENDの下端からは、縦線を出さない。
 
 ### 矢印（合流するT字にだけ付ける）
 - **T字（本線が上から下へ通っている点に、横から線がぶつかる）→ 矢印を付ける。**
   例：ループの戻り線、if文で処理を飛ばした線、if-elseのelse側の線。
 - **L字（その点のすぐ上に本線がなく、1本の線が曲がって続くだけ）→ 矢印を付けない。** 線と線の途中に矢印が浮いて見えるため。
-  例：ループを抜ける線、片側がSTOPやRETURNで終わる判定の残り側の線、switchのあとに本線へ戻る線。
+  例：ループを抜ける線、片側がSTOPやENDで終わる判定の残り側の線、switchのあとに本線へ戻る線。
 - switchで本線からcaseの箱へ入る線は、例外として箱の左の辺に矢印を付ける。
 - 上から下への普通の線には矢印を付けない。
 - switchのcase以外では、矢印の先端は図形ではなく、本線にぴったり接する位置に置く。
@@ -81,7 +102,7 @@ BW, BH, DW, DH, TW, GAP = 201.6, 28.8, 172.8, 54.0, 115.2, 21.6
 el, pts, txt, edges, cur, cnt = {}, {}, [], [], [10.0], [0]
 
 def add(name, kind, label, gap=GAP, w=None, x=X):    # kind: box / dia / term、x: 列の中心
-    h = DH if kind == "dia" else BH
+    h = DH if kind == "dia" else BH + 14.4 * label.count("\n")   # 2行にするときは "\n" を入れる
     w = w or {"box": BW, "dia": DW, "term": TW}[kind]
     top = cur[0] + gap
     el[name] = dict(x=x, kind=kind, label=label, cy=top + h/2, top=top, bot=top + h, w=w, h=h)
@@ -137,18 +158,18 @@ def switch(name, cases, cx, jx, default=None):  # cases: [(値, 箱名, 文言)]
 
 # ---- 配置（例：入力チェック + for文 + if文）----
 add("start", "term", "START", gap=0)
-add("inN", "box", "N 入力"); edge("start", "inN")
-add("c0", "dia", "N < 1"); edge("inN", "c0"); yes_no("c0")
-add("err", "box", "エラーメッセージ表示"); edge("c0", "err")
+add("inN", "box", "N入力"); edge("start", "inN")
+add("c0", "dia", "N<1"); edge("inN", "c0"); yes_no("c0")
+add("err", "box", "Nが小さい"); edge("c0", "err")
 add("stop1", "term", "STOP（異常終了）", w=129.6); edge("err", "stop1")
 y = cur[0] + 18; j, b = right_to("c0", R1X, y); edge(b, j)                  # L字: 矢印なし
-at(y); add("i0", "box", "i = 0", gap=16); edge(j, "i0")
+at(y); add("i0", "box", "i=0", gap=16); edge(j, "i0")
 
-add("c1", "dia", "i < N", gap=36); e1 = entry("i0"); edge("i0", e1); edge(e1, "c1"); yes_no("c1")
-add("c2", "dia", "a[i] < min"); edge("c1", "c2"); yes_no("c2")
-add("upd", "box", "min = a[i]"); edge("c2", "upd")
+add("c1", "dia", "i<N", gap=36); e1 = entry("i0"); edge("i0", e1); edge(e1, "c1"); yes_no("c1")
+add("c2", "dia", "a[i]<min"); edge("c1", "c2"); yes_no("c2")
+add("upd", "box", "min=a[i]"); edge("c2", "upd")
 y = el["upd"]["bot"] + 18; j, b = right_to("c2", R1X, y); edge("upd", j); edge(b, j, True)  # T字: 矢印
-at(y); add("inc", "box", "i = i + 1", gap=16); edge(j, "inc"); loop_back("inc", e1)
+at(y); add("inc", "box", "i++", gap=16); edge(j, "inc"); loop_back("inc", e1)
 y = cur[0] + 18; j, b = right_to("c1", R2X, y); edge(b, j)        # L字: 矢印なし
 at(y); add("out", "box", "min表示", gap=16); edge(j, "out")
 add("stop", "term", "STOP"); edge("out", "stop")
@@ -156,7 +177,7 @@ add("stop", "term", "STOP"); edge("out", "stop")
 # ---- .dot 出力（Graphvizはyが上向きなので変換）----
 H = el["stop"]["bot"] + 10
 P = lambda x, y: f'pos="{x:.2f},{H - y:.2f}!"'
-esc = lambda s: s.replace('"', '\\"')
+esc = lambda s: s.replace('"', '\\"').replace("\n", "\\n")
 o = ['digraph flowchart {',
      '  layout=neato; splines=false; outputorder=edgesfirst; bgcolor=white;',
      '  node [fontname="Noto Sans CJK JP", fontsize=12, fixedsize=true, style=filled, fillcolor=white];',
@@ -188,23 +209,23 @@ open("flowchart.dot", "w", encoding="utf-8").write("\n".join(o) + "\n")
 
 ```python
 # if-else: if (score >= 60) 合格 else 不合格
-add("c", "dia", "score >= 60"); edge("inS", "c"); yes_no("c")
-add("a", "box", "「合格」表示"); edge("c", "a")
+add("c", "dia", "score>=60"); edge("inS", "c"); yes_no("c")
+add("a", "box", "合格"); edge("c", "a")
 k = no_to("c", C2X); at(el["c"]["bot"])
-add("b", "box", "「不合格」表示", x=C2X); edge(k, "b")
+add("b", "box", "不合格", x=C2X); edge(k, "b")
 j = merge("a", "b", C2X, cur[0] + 18)
 add("next", "box", "score表示", gap=16); edge(j, "next")
 ```
 
 ```python
 # else if: if (t < 0) 氷 else if (t < 100) 水 else 水蒸気
-add("c1", "dia", "t < 0"); edge("inT", "c1"); yes_no("c1")
+add("c1", "dia", "t<0"); edge("inT", "c1"); yes_no("c1")
 k = no_to("c1", C2X); at(el["c1"]["cy"])
-add("c2", "dia", "t < 100", gap=36, x=C2X); edge(k, "c2"); yes_no("c2"); y = el["c2"]["bot"]
-at(y); add("a", "box", "「氷」表示"); edge("c1", "a")               # 3つの箱は同じ高さにそろえる
-at(y); add("b", "box", "「水」表示", x=C2X); edge("c2", "b")
+add("c2", "dia", "t<100", gap=36, x=C2X); edge(k, "c2"); yes_no("c2"); y = el["c2"]["bot"]
+at(y); add("a", "box", "氷"); edge("c1", "a")               # 3つの箱は同じ高さにそろえる
+at(y); add("b", "box", "水", x=C2X); edge("c2", "b")
 k = no_to("c2", C3X)
-at(y); add("d", "box", "「水蒸気」表示", x=C3X); edge(k, "d")
+at(y); add("d", "box", "水蒸気", x=C3X); edge(k, "d")
 j2 = merge("b", "d", C3X, cur[0] + 18, x=C2X)                       # 内側を先に合流
 j = merge("a", j2, C2X, cur[0] + 18)                                # 次に外側
 add("stop", "term", "STOP", gap=16); edge(j, "stop")
@@ -213,8 +234,8 @@ add("stop", "term", "STOP", gap=16); edge(j, "stop")
 ```python
 # switch: すべてのcaseがbreakで終わる場合。defaultに処理がなければ default= を省く
 add("s", "dia", "menu"); edge("inM", "s")
-j = switch("s", [("1", "k1", "「登録」表示"), ("2", "k2", "「検索」表示")],
-           cx=C2X, jx=C2X + BW/2 + 36, default=("k9", "「番号が違います」表示"))
+j = switch("s", [("1", "k1", "登録"), ("2", "k2", "検索")],
+           cx=C2X, jx=C2X + BW/2 + 36, default=("k9", "番号が違う"))
 add("stop", "term", "STOP", gap=16); edge(j, "stop")
 ```
 
@@ -239,4 +260,5 @@ add("stop", "term", "STOP", gap=16); edge(j, "stop")
 - [ ] 戻り線は更新の箱の下の辺から出て、判定の上の本線に入っている
 - [ ] 関数呼び出しの箱の左右に縦線がない
 - [ ] 線同士が重なっていない
+- [ ] 箱の文字が「箱の中の文体」の表どおり（`k入力`、`k表示`、式は空白なし、かぎかっこ・「です」なし）
 - [ ] 渡すのは.dot（＋描画したPDF）
